@@ -13,6 +13,7 @@
       --muted: #9fb0c7;
       --accent: #4ea8de;
       --border: #283548;
+      --btn-bg: #222e40;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -22,6 +23,7 @@
         --muted: #526375;
         --accent: #0b6efd;
         --border: #dce3ec;
+        --btn-bg: #eef2f7;
       }
     }
     * { box-sizing: border-box; }
@@ -41,10 +43,37 @@
       border-radius: 12px;
       padding: 32px 28px;
     }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
     h1 {
-      margin: 0 0 8px;
+      margin: 0;
       font-size: 1.8rem;
       line-height: 1.25;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      background: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
     .meta {
       color: var(--muted);
@@ -55,9 +84,6 @@
       margin: 26px 0 10px;
       font-size: 1.2rem;
       color: var(--accent);
-    }
-    p, li {
-      color: var(--text);
     }
     ul {
       padding-left: 20px;
@@ -70,53 +96,126 @@
     a:hover {
       text-decoration: underline;
     }
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
   <main class="container">
-    <h1>Privacy Policy</h1>
-    <div class="meta">
-      Application: <strong>StarSity</strong> &middot; Developer: <strong>Koval Dev</strong> &middot; Effective Date: <strong>December 14, 2026</strong>
-    </div>
+    <!-- ENGLISH VERSION -->
+    <section id="content-en">
+      <div class="top-bar">
+        <h1>Privacy Policy</h1>
+        <div class="lang-switch">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" onclick="setLang('ua')">UA</button>
+        </div>
+      </div>
+      <div class="meta">
+        Application: <strong>StarSity</strong> &middot; Developer: <strong>Koval Dev</strong> &middot; Effective Date: <strong>December 14, 2026</strong>
+      </div>
 
-    <p>
-      <strong>Koval Dev</strong> ("we," "our," or "us") respects your privacy and is committed to protecting it when you use the mobile game <strong>StarSity</strong> (the "Game"). This Privacy Policy explains how information is handled when you play the Game.
-    </p>
+      <p>
+        <strong>Koval Dev</strong> ("we," "our," or "us") respects your privacy and is committed to protecting it when you use the mobile game <strong>StarSity</strong> (the "Game"). This Privacy Policy explains how information is handled when you play the Game.
+      </p>
 
-    <h2>1. Information We Collect</h2>
-    <p>
-      We do not require you to create an account or submit personal information such as your name, email address, or physical address directly inside the Game.
-    </p>
-    <ul>
-      <li><strong>Local Game Data:</strong> Game progress, settings, and save states are stored locally on your device.</li>
-      <li><strong>Platform &amp; Store Services:</strong> When you download or update the Game through Google Play, Google Play services may collect certain technical or diagnostic information in accordance with Google's own privacy policies.</li>
-    </ul>
+      <h2>1. Information We Collect</h2>
+      <p>
+        We do not require you to create an account or submit personal information such as your name, email address, or physical address directly inside the Game.
+      </p>
+      <ul>
+        <li><strong>Local Game Data:</strong> Game progress, settings, and save states are stored locally on your device.</li>
+        <li><strong>Platform &amp; Store Services:</strong> When you download or update the Game through Google Play, Google Play services may collect certain technical or diagnostic information in accordance with Google's own privacy policies.</li>
+      </ul>
 
-    <h2>2. Third-Party Services</h2>
-    <p>
-      If third-party services (such as advertising, analytics, or crash reporting SDKs) are included in a specific release of the Game, they may process limited device identifiers or usage data according to their respective privacy policies. If you later enable in-app purchases or ads, this policy will be updated accordingly prior to release.
-    </p>
+      <h2>2. Third-Party Services</h2>
+      <p>
+        If third-party services (such as advertising, analytics, or crash reporting SDKs) are included in a specific release of the Game, they may process limited device identifiers or usage data according to their respective privacy policies. If advertising or in-app purchases are added in future updates, this policy will be updated accordingly.
+      </p>
 
-    <h2>3. Children's Privacy</h2>
-    <p>
-      The Game is not directed toward young children and does not knowingly collect personal data from children under the age of 13 (or the applicable age of digital consent in your region).
-    </p>
+      <h2>3. Children's Privacy</h2>
+      <p>
+        The Game is not directed toward young children and does not knowingly collect personal data from children under the age of 13 (or the applicable age of digital consent in your region).
+      </p>
 
-    <h2>4. Data Security and Retention</h2>
-    <p>
-      Local save data remains on your device until you clear app data, uninstall the Game, or overwrite your progress in-game. Because we do not operate a custom backend database for player accounts, we do not store personal game profiles on external servers.
-    </p>
+      <h2>4. Data Security and Retention</h2>
+      <p>
+        Local save data remains on your device until you clear app data, uninstall the Game, or overwrite your progress in-game. Because we do not operate a custom backend database for player accounts, we do not store personal game profiles on external servers.
+      </p>
 
-    <h2>5. Changes to This Privacy Policy</h2>
-    <p>
-      We may update this Privacy Policy from time to time to reflect changes to the Game or legal requirements. Any updates will be posted on this page with an updated effective date.
-    </p>
+      <h2>5. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes to the Game or legal requirements. Any updates will be posted on this page with an updated effective date.
+      </p>
 
-    <h2>6. Contact Us</h2>
-    <p>
-      If you have questions or requests regarding this Privacy Policy, please contact <strong>Koval Dev</strong> at:
-      <a href="mailto:sachkoru@gmail.com">sachkoru@gmail.com</a>
-    </p>
+      <h2>6. Contact Us</h2>
+      <p>
+        If you have questions or requests regarding this Privacy Policy, please contact <strong>Koval Dev</strong> at:
+        <a href="mailto:sachkoru@gmail.com">sachkoru@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- UKRAINIAN VERSION -->
+    <section id="content-ua" class="hidden">
+      <div class="top-bar">
+        <h1>Політика конфіденційності</h1>
+        <div class="lang-switch">
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+          <button class="lang-btn active" onclick="setLang('ua')">UA</button>
+        </div>
+      </div>
+      <div class="meta">
+        Гра: <strong>StarSity</strong> &middot; Розробник: <strong>Koval Dev</strong> &middot; Дата набрання чинності: <strong>14 грудня 2026 р.</strong>
+      </div>
+
+      <p>
+        <strong>Koval Dev</strong> («ми», «наш» або «нас») поважає вашу конфіденційність під час використання мобільної гри <strong>StarSity</strong> («Гра»). Ця Політика конфіденційності пояснює, як обробляється інформація під час гри.
+      </p>
+
+      <h2>1. Яку інформацію ми збираємо</h2>
+      <p>
+        Ми не вимагаємо створювати обліковий запис або вводити персональні дані (ім'я, електронну пошту чи фізичну адресу) безпосередньо в Грі.
+      </p>
+      <ul>
+        <li><strong>Локальні дані гри:</strong> ігровий прогрес, налаштування та збереження зберігаються локально на вашому пристрої.</li>
+        <li><strong>Сервіси платформи та магазину:</strong> під час завантаження або оновлення Гри через Google Play сервіси Google можуть збирати технічну або діагностичну інформацію відповідно до власної політики конфіденційності Google.</li>
+      </ul>
+
+      <h2>2. Сторонні сервіси</h2>
+      <p>
+        Якщо в певну версію Гри інтегровані сторонні сервіси (наприклад, рекламні SDK, аналітика або звіти про збої), вони можуть обробляти обмежені технічні ідентифікатори пристрою чи дані про взаємодію згідно з їхніми власними політиками конфіденційності. У разі додавання реклами чи внутрішньоігрових покупок у майбутніх оновленнях ця політика буде відповідним чином оновлена.
+      </p>
+
+      <h2>3. Конфіденційність дітей</h2>
+      <p>
+        Гра не призначена для дітей молодшого віку та свідомо не збирає персональні дані дітей віком до 13 років (або іншого віку цифрової згоди, встановленого законодавством вашого регіону).
+      </p>
+
+      <h2>4. Безпека та зберігання даних</h2>
+      <p>
+        Локальні збереження залишаються на вашому пристрої, доки ви не очистите дані додатка, не видалите Гру або не перезапишете прогрес у самій Грі. Оскільки ми не використовуємо власний сервер для профілів гравців, персональні ігрові дані не зберігаються на зовнішніх серверах.
+      </p>
+
+      <h2>5. Зміни до цієї Політики конфіденційності</h2>
+      <p>
+        Ми можемо періодично оновлювати цю Політику конфіденційності у зв'язку зі змінами у Грі або вимогах законодавства. Усі зміни публікуються на цій сторінці з оновленою датою набрання чинності.
+      </p>
+
+      <h2>6. Контакти</h2>
+      <p>
+        Якщо у вас виникли запитання щодо цієї Політики конфіденційності, звертайтеся до <strong>Koval Dev</strong> за адресою:
+        <a href="mailto:sachkoru@gmail.com">sachkoru@gmail.com</a>
+      </p>
+    </section>
   </main>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('content-ua').classList.toggle('hidden', lang !== 'ua');
+      document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+    }
+  </script>
 </body>
 </html>
